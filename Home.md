@@ -1,3 +1,4 @@
-Welcome to the elt-framework wiki!
+Welcome to the Microsoft Fabric Accelerator wiki!
 
-![image](https://github.com/user-attachments/assets/fa7fc096-189d-4774-9f03-10cdafe8a5b4)
+Running **Provision Azure SQL Server and Database** GitHub Action:
+![image](https://github.com/user-attachments/assets/ee1d7d87-86b2-4bb9-8c8a-f746183193d4)
