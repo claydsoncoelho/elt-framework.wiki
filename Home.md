@@ -8,7 +8,7 @@
 
 ![image](https://github.com/user-attachments/assets/1ccadd89-698f-4f21-9b6d-ebc4d0f08e64)
 
-Search & Replace of Fabric Repository should look something like this:
+## Search & Replace of Fabric Repository should look something like this:
 
 ![image](https://github.com/user-attachments/assets/d35cbeb9-6e9e-4c79-86a9-77fed0eea218)
 
