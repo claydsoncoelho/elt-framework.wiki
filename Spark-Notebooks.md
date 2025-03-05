@@ -1,0 +1,18 @@
+This accelerator includes pre-built Spark Notebooks that can be invoked from data factory pipelines with minimal configuration updates. Our primary design principle is to write reusable code for repeatable data patterns, such as upserts, replacing empty values with defaults, time zone conversions, and so on.
+
+# Utils_CommonTransforms
+
+Utils_CommonTransforms is a Python class that uses PySpark to apply common transformations to a Spark dataframe. While PySpark has built-in capabilities to cleanse and enrich data at the column level, this library extends PySpark's functionality to the dataframe scope. Consequently, common activities like trimming and replacing empty values with defaults can be performed with a single function call for the entire dataframe, rather than calling multiple functions for each column.
+
+Supported functions at the dataframe scope include:
+
+* **trim**: Removes leading and trailing spaces from all string columns in the dataframe.
+* **replaceNull**: Replaces null values in the dataframe with a default value, which can be applied to all columns or a subset of columns specified as a list. The default value can be numeric, string, date, timestamp, boolean, or a dictionary object. When a dictionary object is used, custom default values can be applied to specified columns, but only to columns of the same data type.
+* **deDuplicate**: Deletes duplicate records from the dataframe, with an option to consider a subset of key columns.
+* **utc_to_local**: Converts all or a subset of timestamp columns from UTC to the local timezone.
+* **local_to_utc**: Converts all or a subset of timestamp columns from the local timezone to UTC.
+* **changeTimezone**: Converts all or selected timestamps in the dataframe from one timezone to another.
+* **dropSysColumns**: Drops columns that are either system-related or non-business from the dataframe.
+* **addChecksumCol**: Creates a checksum column using all columns of the dataframe.
+* **julian_to_calendar**: Converts a 5-digit or 7-digit Julian date to a calendar date.
+* **addLitCols**: Adds a set of literal value columns to the dataframe, passed as a dictionary parameter (e.g., adding audit columns to a dataframe).
