@@ -1,6 +1,13 @@
 This accelerator includes pre-built Spark Notebooks that can be invoked from data factory pipelines with minimal configuration updates. Our primary design principle is to write reusable code for repeatable data patterns, such as upserts, replacing empty values with defaults, time zone conversions, and so on.
 
-# Utils_CommonTransforms
+# L1Transform-Generic-Fabric
+This notebook exemplifies a typical Level 1 Transformation.
+
+* It calls functions from the CommonTransforms notebook to cleanse, enrich, and curate raw data from the OneLake bronze layer.
+* It then calls functions from the DeltaLakeFunctions notebook to insert, update, or upsert data into the Lakehouse in the OneLake silver layer.
+* The number of rows impacted is returned to the calling data factory pipeline.
+
+## Utils_CommonTransforms
 
 Utils_CommonTransforms is a Python class that uses PySpark to apply common transformations to a Spark dataframe. While PySpark has built-in capabilities to cleanse and enrich data at the column level, this library extends PySpark's functionality to the dataframe scope. Consequently, common activities like trimming and replacing empty values with defaults can be performed with a single function call for the entire dataframe, rather than calling multiple functions for each column.
 
@@ -17,7 +24,7 @@ Supported functions at the dataframe scope include:
 * **julian_to_calendar**: Converts a 5-digit or 7-digit Julian date to a calendar date.
 * **addLitCols**: Adds a set of literal value columns to the dataframe, passed as a dictionary parameter (e.g., adding audit columns to a dataframe).
 
-# Utils_DeltaLakeFunctions
+## Utils_DeltaLakeFunctions
 Utils_DeltaLakeFunctions is a collection of functions for common Lakehouse tasks, such as reading, writing, and upserting data to a Lakehouse table.
 
 Supported functions include:
