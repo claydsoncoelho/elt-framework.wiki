@@ -16,3 +16,14 @@ Supported functions at the dataframe scope include:
 * **addChecksumCol**: Creates a checksum column using all columns of the dataframe.
 * **julian_to_calendar**: Converts a 5-digit or 7-digit Julian date to a calendar date.
 * **addLitCols**: Adds a set of literal value columns to the dataframe, passed as a dictionary parameter (e.g., adding audit columns to a dataframe).
+
+# Utils_DeltaLakeFunctions
+Utils_DeltaLakeFunctions is a collection of functions for common Lakehouse tasks, such as reading, writing, and upserting data to a Lakehouse table.
+
+Supported functions include:
+
+* **readFile**: Reads a data file from OneLake and returns it as a Spark dataframe.
+* **insertDelta**: Inserts a dataframe into a Lakehouse table as an append or overwrite. If the table doesn't exist, a new one is created with the schema of the dataframe.
+* **upsertDelta**: Inserts or updates a dataframe in a Lakehouse table. Inserts new records and updates existing records if the version is newer than the existing one.
+* **optimizeDelta**: Compacts small files and removes unused files beyond the default retention period for a Delta table.
+* **getAbfsPath**: Gets the Azure Blob File System (ABFS) path of the OneLake Medallion layer.
