@@ -10,7 +10,7 @@ This pipeline connects to a source system and ingests data from tables, views, a
 ## Master Level1 Trans
 This pipeline just calls **Level1 Trans** pipeline in a loop for all source tables/files that must be ingested.
 
-**Logic: **
+**Logic:**
 1. **Calls ELT.UpdateTransformInstance_L1 Stored Procedure** - This SP updates [ELT].[L1TransformInstance] table, which records the execution of each run of an L1 transform pipeline. 
 
 ### Level1 Trans
